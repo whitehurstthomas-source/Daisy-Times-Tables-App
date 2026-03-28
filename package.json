@@ -6,7 +6,9 @@
     "install:all": "npm install --prefix backend && npm install --prefix frontend",
     "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
     "start": "npm run dev",
-    "setup-db": "npm run setup-db --prefix backend"
+    "setup-db": "npm run setup-db --prefix backend",
+    "build:frontend": "npm run build --prefix frontend && node scripts/copyFrontendBuild.mjs",
+    "build:exe": "npm run build:frontend && npm run build:exe --prefix backend"
   },
   "devDependencies": {
     "concurrently": "^9.0.1"

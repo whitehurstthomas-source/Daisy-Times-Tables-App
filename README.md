@@ -78,7 +78,7 @@ npm run setup-db
 npm run dev
 ```
 
-- Frontend: `http://localhost:5173`
+- Frontend (dev): `http://localhost:5173`
 - Backend API: `http://localhost:4000/api`
 
 ## Windows quick start (PowerShell)
@@ -107,7 +107,7 @@ npm run dev
 ```
 
 5) Open in browser:
-- Frontend: `http://localhost:5173`
+- Frontend (dev): `http://localhost:5173`
 - Backend API: `http://localhost:4000/api`
 
 ### If `npm run dev` fails on Windows
@@ -131,6 +131,42 @@ npm run dev
 ### Resetting all data on Windows
 
 Use the **Reset All Data** button in the Stats tab, or delete `backend\data\times_tables.db` while the app is stopped.
+
+## Single-EXE mode (Windows)
+
+Yes — the app can be packaged as a **single `.exe`** so you can double-click to run it.
+
+### What it does
+- Bundles the backend server into one executable.
+- Bundles the built frontend inside the same executable.
+- Starts one local server (default `http://localhost:4000`) and opens the browser automatically.
+- Stores the SQLite database in a `data` folder next to the `.exe`.
+
+### Build the EXE (on Windows)
+
+From project root in PowerShell:
+
+```powershell
+npm install
+npm run install:all
+npm run build:exe
+```
+
+Output:
+- `dist\DaisyTimesTables.exe`
+
+### Run it
+
+Double-click `dist\DaisyTimesTables.exe`.
+
+If the browser does not open automatically, open:
+- `http://localhost:4000`
+
+### Notes
+- First launch may trigger a Windows SmartScreen prompt because this is an unsigned local executable.
+- To keep all history, do not delete the `data` folder next to the executable.
+
+In development, Vite proxies `/api` calls to the backend on port `4000`, so the frontend and backend work together without CORS issues.
 
 ## API routes
 

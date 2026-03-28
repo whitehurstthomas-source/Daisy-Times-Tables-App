@@ -1,5 +1,8 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
+const fs = require('fs');
+const open = require('open');
 const { db, initDb } = require('./db');
 
 const app = express();
@@ -194,6 +197,31 @@ app.post('/api/reset', (req, res) => {
   res.json({ message: 'All history and stats reset successfully.' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Backend running on http://localhost:${PORT}`);
+const frontendBuildPath = process.pkg
+  ? path.join(__dirname, '..', 'public')
+  : path.join(__dirname, '..', 'public');
+
+if (fs.existsSync(frontendBuildPath)) {
+  app.use(express.static(frontendBuildPath));
+
+  app.get('*', (req, res) => {
+    if (!req.path.startsWith('/api')) {
+      return res.sendFile(path.join(frontendBuildPath, 'index.html'));
+    }
+
+    return res.status(404).json({ error: 'Not found' });
+  });
+}
+
+app.listen(PORT, async () => {
+  const url = `http://localhost:${PORT}`;
+  console.log(`Backend running on ${url}`);
+
+  if (process.env.OPEN_BROWSER !== 'false' && fs.existsSync(frontendBuildPath)) {
+    try {
+      await open(url);
+    } catch (error) {
+      console.log('Could not auto-open browser. Please open:', url);
+    }
+  }
 });
