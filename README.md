@@ -81,6 +81,57 @@ npm run dev
 - Frontend: `http://localhost:5173`
 - Backend API: `http://localhost:4000/api`
 
+## Windows quick start (PowerShell)
+
+1) Install prerequisites:
+- [Node.js LTS](https://nodejs.org/) (includes npm)
+- Git (optional, for cloning)
+
+2) Open **PowerShell** in the project root and install packages:
+
+```powershell
+npm install
+npm run install:all
+```
+
+3) (Optional) initialize database:
+
+```powershell
+npm run setup-db
+```
+
+4) Start frontend + backend together:
+
+```powershell
+npm run dev
+```
+
+5) Open in browser:
+- Frontend: `http://localhost:5173`
+- Backend API: `http://localhost:4000/api`
+
+### If `npm run dev` fails on Windows
+
+Run the backend and frontend in separate PowerShell windows:
+
+**Window 1 (backend):**
+```powershell
+cd backend
+npm install
+npm run dev
+```
+
+**Window 2 (frontend):**
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+### Resetting all data on Windows
+
+Use the **Reset All Data** button in the Stats tab, or delete `backend\data\times_tables.db` while the app is stopped.
+
 ## API routes
 
 - `GET /api/health` – health check
