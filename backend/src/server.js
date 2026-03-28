@@ -32,7 +32,7 @@ app.post('/api/sessions', (req, res) => {
   const result = stmt.run(plannedQuestions, startedAt);
 
   res.status(201).json({
-    sessionId: result.lastInsertRowid,
+    sessionId: Number(result.lastInsertRowid),
     startedAt
   });
 });
@@ -113,7 +113,7 @@ app.post('/api/answers', (req, res) => {
   );
 
   res.status(201).json({
-    answerId: result.lastInsertRowid,
+    answerId: Number(result.lastInsertRowid),
     correctAnswer,
     isCorrect: Boolean(isCorrect)
   });

@@ -1,15 +1,12 @@
 const fs = require('fs');
 const path = require('path');
-const Database = require('better-sqlite3');
+const { DatabaseSync } = require('node:sqlite');
 
 function getBaseDirectory() {
-  // When bundled as an .exe with pkg, process.pkg is defined and process.execPath
-  // points to the executable location.
   if (process.pkg) {
     return path.dirname(process.execPath);
   }
 
-  // In normal development mode, keep database inside backend/data.
   return path.join(__dirname, '..');
 }
 
@@ -19,8 +16,9 @@ const dbPath = path.join(dbDirectory, 'times_tables.db');
 
 fs.mkdirSync(dbDirectory, { recursive: true });
 
-const db = new Database(dbPath);
-db.pragma('journal_mode = WAL');
+const db = new DatabaseSync(dbPath);
+db.exec('PRAGMA journal_mode = WAL;');
+db.exec('PRAGMA foreign_keys = ON;');
 
 function initDb() {
   db.exec(`

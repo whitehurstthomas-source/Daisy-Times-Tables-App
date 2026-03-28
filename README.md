@@ -6,7 +6,7 @@ A simple, beginner-friendly full-stack multiplication practice app for children.
 
 - **Frontend:** React (Vite)
 - **Backend:** Node.js + Express
-- **Database:** SQLite (`better-sqlite3`)
+- **Database:** SQLite (Node built-in `node:sqlite`, no native addon install needed)
 
 ## Project structure
 
@@ -57,6 +57,8 @@ Daisy-Times-Tables-App/
 
 ### 1) Install dependencies
 
+Prerequisite: **Node.js 22.5+ (Node 24 is fine)**.
+
 From repo root:
 
 ```bash
@@ -84,7 +86,7 @@ npm run dev
 ## Windows quick start (PowerShell)
 
 1) Install prerequisites:
-- [Node.js LTS](https://nodejs.org/) (includes npm)
+- [Node.js LTS](https://nodejs.org/) version **22.5+** (includes npm)
 - Git (optional, for cloning)
 
 2) Open **PowerShell** in the project root and install packages:
@@ -126,6 +128,19 @@ npm run dev
 cd frontend
 npm install
 npm run dev
+```
+
+
+### If you previously saw `better-sqlite3` / Visual Studio build errors
+
+That old issue is now removed in this version. The backend now uses Node's built-in `node:sqlite`, so you **do not** need Visual Studio C++ tools for DB install.
+
+If you still have old modules cached, run:
+
+```powershell
+Remove-Item -Recurse -Force backend\node_modules, frontend\node_modules
+Remove-Item -Force backend\package-lock.json, frontend\package-lock.json
+npm run install:all
 ```
 
 ### Resetting all data on Windows
