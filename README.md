@@ -1,0 +1,125 @@
+# Daisy Times Tables App
+
+A simple, beginner-friendly full-stack multiplication practice app for children.
+
+## Stack
+
+- **Frontend:** React (Vite)
+- **Backend:** Node.js + Express
+- **Database:** SQLite (`better-sqlite3`)
+
+## Project structure
+
+```text
+Daisy-Times-Tables-App/
+├── backend/
+│   ├── data/                  # SQLite DB created automatically
+│   ├── src/
+│   │   ├── db.js              # DB connection + schema init
+│   │   ├── server.js          # Express API routes
+│   │   └── setupDb.js         # Setup script
+│   ├── package.json
+│   └── schema.sql             # SQL schema reference
+├── frontend/
+│   ├── src/
+│   │   ├── api.js             # Frontend API helper
+│   │   ├── App.jsx            # Main UI and quiz flow
+│   │   ├── main.jsx
+│   │   └── styles.css         # Child-friendly styles
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+├── package.json               # Root scripts for convenience
+└── README.md
+```
+
+## Features implemented
+
+- Choose session size: **5, 10, 15, 20, or 25** questions.
+- One multiplication question at a time (factors 1–12).
+- Large on-screen numpad and Enter button.
+- Keyboard number entry and Enter key support.
+- Per-question response timing saved in SQLite.
+- Every answer saved with session ID, timestamp, correctness, and response time.
+- Session start/end/duration tracking.
+- Stats page with:
+  - fact-level average response time
+  - attempts/correct/incorrect per fact
+  - overall average response time
+  - total questions answered
+  - total practice time, total sessions, average session duration
+  - practice time per day
+- Stats grouping treats **9×8 and 8×9 as the same fact**.
+- Reset button with confirmation to wipe all history and stats.
+- End-of-session summary with accuracy and average response time.
+
+## Setup instructions
+
+### 1) Install dependencies
+
+From repo root:
+
+```bash
+npm install
+npm run install:all
+```
+
+### 2) Initialize database (optional but recommended)
+
+```bash
+npm run setup-db
+```
+
+> The backend also auto-initializes schema at startup.
+
+### 3) Run app locally
+
+```bash
+npm run dev
+```
+
+- Frontend: `http://localhost:5173`
+- Backend API: `http://localhost:4000/api`
+
+## API routes
+
+- `GET /api/health` – health check
+- `POST /api/sessions` – create a session
+  - body: `{ plannedQuestions }`
+- `POST /api/sessions/:id/complete` – finish session with duration
+  - body: `{ completedQuestions, endedAt }`
+- `POST /api/answers` – save answer record
+  - body: `{ sessionId, factorA, factorB, submittedAnswer, responseTimeMs, answeredAt }`
+- `GET /api/stats` – fetch overall/fact/session/day stats
+- `POST /api/reset` – delete all sessions and answers
+
+## Data model explanation
+
+### `sessions`
+Stores one practice session:
+- planned question count
+- completed question count
+- start timestamp
+- end timestamp
+- total duration in milliseconds
+
+### `answers`
+Stores one answered question:
+- raw factors (`factor_a`, `factor_b`)
+- canonical factors (`canonical_a`, `canonical_b`) using min/max so `8×9` and `9×8` aggregate together
+- question text
+- correct answer
+- submitted answer
+- correctness (`is_correct`)
+- response time in milliseconds
+- session ID and answer timestamp
+
+## Acceptance criteria checklist
+
+- [x] I can choose 5, 10, 15, 20, or 25 questions.
+- [x] I can answer with the on-screen numpad and submit with Enter.
+- [x] Each question is timed and stored.
+- [x] Session duration is stored.
+- [x] I can review average times per multiplication fact later.
+- [x] I can reset all stored data with one button.
+

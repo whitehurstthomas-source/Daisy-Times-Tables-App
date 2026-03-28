@@ -1,0 +1,16 @@
+{
+  "name": "times-tables-backend",
+  "version": "1.0.0",
+  "description": "Express + SQLite backend for times tables app",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "setup-db": "node src/setupDb.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "better-sqlite3": "^11.7.0"
+  }
+}
